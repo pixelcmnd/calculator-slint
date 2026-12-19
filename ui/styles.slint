@@ -1,0 +1,11 @@
+import { Palette as StandardPalette } from "std-widgets.slint";
+
+export global Palette {
+    out property <brush> control-background: StandardPalette.control-background;
+    out property <brush> alternate-background: StandardPalette.alternate-background;
+    out property <brush> accent-background: StandardPalette.accent-background;
+    out property <brush> accent-foreground: StandardPalette.accent-foreground;
+    out property <brush> control-foreground: StandardPalette.control-foreground;
+    out property <brush> accent-pressed-background:
+        StandardPalette.accent-background.darker(0.2);
+}

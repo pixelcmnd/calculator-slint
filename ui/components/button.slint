@@ -1,0 +1,36 @@
+import { Palette } from "../styles.slint";
+
+export component CalculatorButton inherits Rectangle {
+    in property <string> label;
+    in property <bool> is-operator: false;
+    callback clicked();
+
+    min-width: 45px;
+    min-height: 45px;
+    vertical-stretch: 1;
+    horizontal-stretch: 1;
+
+    border-radius: 8px;
+
+    background: root.is-operator
+        ? (touch.pressed
+        ? Palette.accent-pressed-background
+        : Palette.accent-background)
+        : (touch.pressed
+        ? Palette.alternate-background
+        : Palette.control-background);
+
+    Text {
+        text: root.label;
+        color: root.is-operator ? Palette.accent-foreground : Palette.control-foreground;
+        font-size: 30px;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    touch := TouchArea {
+        clicked => {
+            root.clicked();
+        }
+    }
+}

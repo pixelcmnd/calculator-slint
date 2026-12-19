@@ -1,0 +1,50 @@
+import { CalculatorButton } from "components/button.slint";
+
+export component MainWindow inherits Window {
+    width: 280px;
+    height: 600px;
+
+    in-out property <string> display: "0";
+    in-out property <length> display-font-size: 60px;
+    callback key-pressed(string);
+
+    VerticalLayout {
+        padding: 8px;
+        spacing: 4px;
+
+        Rectangle {
+            height: 200px;
+            clip: true;
+
+            Text {
+                x: 8px;
+                width: parent.width - 16px;
+                text: root.display;
+                font-family: "monospace";
+                font-size: root.display-font-size;
+                horizontal-alignment: right;
+                vertical-alignment: center;
+            }
+        }
+
+        for labels in [
+            ["CC", "C", "%", "/"],
+            ["7", "8", "9", "x"],
+            ["4", "5", "6", "-"],
+            ["1", "2", "3", "+"],
+            ["00", "0", ",", "="]
+        ]: HorizontalLayout {
+            spacing: 4px;
+
+            for key in labels: CalculatorButton {
+                label: key;
+                is-operator: key == "CC" || key == "C" || key == "+" || key == "-" || key == "x"
+                    || key == "/" || key == "%" || key == "=";
+
+                clicked => {
+                    root.key-pressed(key);
+                }
+            }
+        }
+    }
+}
